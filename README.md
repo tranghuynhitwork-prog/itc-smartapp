@@ -1,2 +1,1 @@
 # itc-smartapp
-# itc-smartapp
