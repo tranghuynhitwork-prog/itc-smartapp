@@ -11,3 +11,8 @@ media/
 .pytest_cache/
 .coverage
 htmlcov/
+
+__pycache__/
+*.py[cod]
+db.sqlite3
+*.pptx
