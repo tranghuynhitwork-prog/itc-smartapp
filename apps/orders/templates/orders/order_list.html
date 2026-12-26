@@ -3,41 +3,59 @@
 {% block title %}Đơn hàng - {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Danh sách đơn hàng</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+    <div>
+        <p class="itc-section-kicker mb-1">Orders</p>
+        <h1 class="h2 fw-bold mb-0">Danh sách đơn hàng</h1>
+    </div>
+</div>
+
 {% for order in page_obj %}
-    <article class="card mb-3 shadow-sm">
-        <div class="card-body">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                <h2 class="h5 mb-0">Đơn #{{ order.pk }}</h2>
-                <span class="badge
-                    {% if order.status == 'completed' %}text-bg-success
-                    {% elif order.status == 'paid' %}text-bg-info
-                    {% elif order.status == 'shipped' %}text-bg-warning
-                    {% elif order.status == 'cancelled' %}text-bg-secondary
-                    {% else %}text-bg-primary{% endif %}">
-                    {{ order.get_status_display }}
-                </span>
-            </div>
-            <p class="text-muted small mb-2">
-                Khách hàng: <strong>{{ order.user }}</strong> · {{ order.created_at|date:"d/m/Y H:i" }}
-            </p>
-            <ul class="mb-2">
-                {% for item in order.items.all %}
-                    <li>
-                        <a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
-                        × {{ item.quantity }} · {{ item.unit_price|floatformat:0 }} đ
-                    </li>
-                {% empty %}
-                    <li>Chưa có sản phẩm.</li>
-                {% endfor %}
-            </ul>
-            <p class="fw-bold mb-0">Tổng: {{ order.total|floatformat:0 }} đ</p>
+    <article class="itc-surface p-4 mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="h5 fw-bold mb-0">Đơn #{{ order.pk }}</h2>
+            <span class="itc-soft-badge
+                {% if order.status == 'completed' %}bg-success-subtle text-success
+                {% elif order.status == 'paid' %}bg-info-subtle text-info-emphasis
+                {% elif order.status == 'shipped' %}bg-warning-subtle text-warning-emphasis
+                {% elif order.status == 'cancelled' %}bg-danger-subtle text-danger
+                {% else %}bg-success-subtle text-success{% endif %}">
+                {{ order.get_status_display }}
+            </span>
         </div>
+        <p class="text-secondary small mb-3">
+            Khách hàng: <strong>{{ order.user }}</strong> · {{ order.created_at|date:"d/m/Y H:i" }}
+        </p>
+        <div class="table-responsive mb-3">
+            <table class="table itc-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-end">Đơn giá</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items.all %}
+                        <tr>
+                            <td class="fw-medium">
+                                <a class="text-decoration-none text-dark" href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+                            </td>
+                            <td class="text-center">{{ item.quantity }}</td>
+                            <td class="text-end">{{ item.unit_price|floatformat:0 }} đ</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="3" class="text-secondary">Chưa có sản phẩm.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="itc-price mb-0 text-end">Tổng: {{ order.total|floatformat:0 }} đ</p>
     </article>
 {% empty %}
     <div class="empty-state">
-        <p class="mb-2">Bạn chưa có đơn hàng nào.</p>
-        <a class="btn btn-sm btn-outline-primary" href="{% url 'catalog:list' %}">Xem sản phẩm</a>
+        <p class="mb-3">Bạn chưa có đơn hàng nào.</p>
+        <a class="itc-btn itc-btn-sm itc-btn-primary" href="{% url 'catalog:list' %}">Xem sản phẩm</a>
     </div>
 {% endfor %}
 

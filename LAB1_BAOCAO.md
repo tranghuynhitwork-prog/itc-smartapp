@@ -3,19 +3,27 @@
 ## 1. Ảnh chụp màn hình kiểm tra
 
 - **Trang chủ (`/`):**
-  `[Chèn ảnh chụp màn hình Trang chủ]`
+
+  ![Trang chủ ITC SmartApp](docs/screenshots/01_trang_chu.png)
+
 - **Danh sách sản phẩm (`/products/`):**
-  `[Chèn ảnh chụp màn hình Danh sách sản phẩm]`
+
+  ![Danh sách sản phẩm ITC SmartApp](docs/screenshots/02_danh_sach_san_pham.png)
+
 - **Trang Dashboard (`/dashboard/`):**
-  `[Chèn ảnh chụp màn hình Trang Dashboard]`
+
+  ![Trang Dashboard ITC SmartApp](docs/screenshots/03_dashboard.png)
+
+- **Trang Admin danh sách sản phẩm (`/admin/catalog/product/`):**
+
+  ![Trang Admin danh sách sản phẩm](docs/screenshots/04_admin_san_pham.png)
+
 - **Trang Đơn hàng (`/orders/`):**
   `[Chèn ảnh chụp màn hình Trang Đơn hàng]`
 - **Trang Thông báo (`/notices/`):**
   `[Chèn ảnh chụp màn hình Trang Thông báo]`
 - **Trang Đăng nhập (`/accounts/login/`):**
   `[Chèn ảnh chụp màn hình Trang Đăng nhập]`
-- **Trang Admin danh sách sản phẩm (`/admin/catalog/product/`):**
-  `[Chèn ảnh chụp màn hình Trang Admin sản phẩm]`
 - **Kết quả `python manage.py showmigrations`:**
   `[Chèn ảnh chụp màn hình showmigrations]`
 

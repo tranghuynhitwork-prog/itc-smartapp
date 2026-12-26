@@ -3,30 +3,70 @@
 {% block title %}Trang chủ - {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <h1>Chào mừng đến với ITC SmartApp</h1>
-    <p>Cổng thông tin khoa Công nghệ Thông tin — cập nhật thông báo, sản phẩm và đơn hàng mới nhất.</p>
-    <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-primary" href="{% url 'catalog:list' %}">Xem sản phẩm</a>
-        <a class="btn btn-outline-primary" href="{% url 'notices:list' %}">Xem tất cả thông báo</a>
+<section class="itc-hero mb-5">
+    <div class="row g-0 align-items-center">
+        <div class="col-lg-7 p-4 p-lg-5">
+            <p class="itc-section-kicker">Cổng thông tin nội bộ</p>
+            <h1>Thương mại nội bộ cho Khoa Công nghệ Thông tin</h1>
+            <p class="itc-lead mb-4">Cập nhật thông báo, đặt ấn phẩm, học liệu và theo dõi đơn hàng trên cùng một cổng thông tin.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="itc-btn itc-btn-primary" href="{% url 'catalog:list' %}">
+                    <i class="bi bi-grid"></i> Xem sản phẩm
+                </a>
+                <a class="itc-btn itc-btn-outline" href="{% url 'notices:list' %}">
+                    Thông báo mới <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5 p-4 p-lg-5 pt-0 pt-lg-5">
+            {% with featured=latest_notices|first %}
+                {% if featured %}
+                    <article class="itc-notice">
+                        <span class="itc-notice-label mb-3"><i class="bi bi-megaphone"></i> Thông báo nổi bật</span>
+                        <h2 class="h5 fw-bold mt-3 mb-2">{{ featured.title }}</h2>
+                        <p class="text-secondary small mb-3">{{ featured.content|truncatewords:22 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-secondary small">{{ featured.created_at|date:"d/m/Y" }}</span>
+                            <a class="itc-detail-link" href="{% url 'notices:detail' featured.pk %}">Đọc tiếp <i class="bi bi-arrow-right-short"></i></a>
+                        </div>
+                    </article>
+                {% else %}
+                    <div class="empty-state">
+                        <p class="mb-2">Chưa có thông báo nào.</p>
+                        <a class="itc-detail-link" href="{% url 'catalog:list' %}">Khám phá sản phẩm <i class="bi bi-arrow-right-short"></i></a>
+                    </div>
+                {% endif %}
+            {% endwith %}
+        </div>
     </div>
 </section>
 
 <section>
-    <h2 class="mb-3">Thông báo mới nhất</h2>
-    <div class="notice-list">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <p class="itc-section-kicker mb-1">Tin tức</p>
+            <h2 class="h3 fw-bold mb-0">Thông báo mới nhất</h2>
+        </div>
+        <a class="itc-detail-link" href="{% url 'notices:list' %}">Xem tất cả thông báo <i class="bi bi-arrow-right-short"></i></a>
+    </div>
+    <div class="row g-3">
         {% for notice in latest_notices %}
-            <article class="notice-card">
-                <h3>
-                    <a href="{% url 'notices:detail' notice.pk %}">{{ notice.title }}</a>
-                </h3>
-                <p class="notice-meta">Ngày đăng: {{ notice.created_at|date:"d/m/Y" }}</p>
-                <p class="mb-0">{{ notice.content|truncatewords:20 }}</p>
-            </article>
+            <div class="col-12 col-md-4">
+                <article class="itc-surface p-4 h-100 d-flex flex-column">
+                    <span class="itc-notice-label align-self-start mb-3"><i class="bi bi-bell"></i> {{ notice.created_at|date:"d/m/Y" }}</span>
+                    <h3 class="h5 fw-bold mb-2">
+                        <a class="text-decoration-none text-dark" href="{% url 'notices:detail' notice.pk %}">{{ notice.title }}</a>
+                    </h3>
+                    <p class="text-secondary small mb-3">{{ notice.content|truncatewords:20 }}</p>
+                    <a class="itc-detail-link" href="{% url 'notices:detail' notice.pk %}">Đọc tiếp <i class="bi bi-arrow-right-short"></i></a>
+                </article>
+            </div>
         {% empty %}
-            <div class="empty-state">
-                <p class="mb-2">Chưa có thông báo nào.</p>
-                <a class="btn btn-sm btn-outline-primary" href="{% url 'catalog:list' %}">Khám phá sản phẩm</a>
+            <div class="col-12">
+                <div class="empty-state">
+                    <p class="mb-2">Chưa có thông báo nào.</p>
+                    <a class="itc-btn itc-btn-sm itc-btn-outline" href="{% url 'catalog:list' %}">Khám phá sản phẩm</a>
+                </div>
             </div>
         {% endfor %}
     </div>

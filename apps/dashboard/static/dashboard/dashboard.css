@@ -1,14 +1,14 @@
 .dashboard-stat {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    background: var(--itc-surface);
+    border: 1px solid var(--itc-border);
+    border-radius: var(--itc-radius);
     padding: 1rem;
     height: 100%;
-    box-shadow: var(--shadow);
+    box-shadow: var(--itc-shadow);
 }
 
 .dashboard-stat strong {
     display: block;
-    color: var(--primary);
+    color: var(--itc-primary);
     font-size: 2rem;
 }

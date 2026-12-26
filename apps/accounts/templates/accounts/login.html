@@ -4,8 +4,12 @@
 {% block title %}Đăng nhập - {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<section class="auth-form">
-    <h1 class="h3 mb-3 text-center">Đăng nhập</h1>
+<section class="itc-surface auth-form">
+    <div class="text-center mb-4">
+        <span class="itc-brand-mark mb-2" aria-hidden="true"><i class="bi bi-shop"></i></span>
+        <h1 class="h3 fw-bold mb-1">Đăng nhập</h1>
+        <p class="text-secondary small mb-0">{{ SITE_NAME }}</p>
+    </div>
     {% if form.non_field_errors %}
         <div class="alert alert-danger" role="alert">
             {% for error in form.non_field_errors %}
@@ -17,7 +21,7 @@
         {% csrf_token %}
         {% for field in form %}
             <div class="mb-3">
-                <label for="{{ field.id_for_label }}" class="form-label fw-medium">{{ field.label }}</label>
+                <label for="{{ field.id_for_label }}" class="form-label small fw-semibold">{{ field.label }}</label>
                 <input type="{{ field.field.widget.input_type|default:'text' }}"
                        name="{{ field.html_name }}"
                        id="{{ field.id_for_label }}"
@@ -30,7 +34,9 @@
             </div>
         {% endfor %}
         <input type="hidden" name="next" value="{{ next }}">
-        <button class="btn btn-primary w-100" type="submit">Đăng nhập</button>
+        <button class="itc-btn itc-btn-primary w-100" type="submit">
+            <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+        </button>
     </form>
 </section>
 {% endblock %}
