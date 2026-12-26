@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Đơn hàng - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Danh sách đơn hàng</h1>
+{% for order in page_obj %}
+    <article class="card mb-3 shadow-sm">
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <h2 class="h5 mb-0">Đơn #{{ order.pk }}</h2>
+                <span class="badge
+                    {% if order.status == 'completed' %}text-bg-success
+                    {% elif order.status == 'paid' %}text-bg-info
+                    {% elif order.status == 'shipped' %}text-bg-warning
+                    {% elif order.status == 'cancelled' %}text-bg-secondary
+                    {% else %}text-bg-primary{% endif %}">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+            <p class="text-muted small mb-2">
+                Khách hàng: <strong>{{ order.user }}</strong> · {{ order.created_at|date:"d/m/Y H:i" }}
+            </p>
+            <ul class="mb-2">
+                {% for item in order.items.all %}
+                    <li>
+                        <a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+                        × {{ item.quantity }} · {{ item.unit_price|floatformat:0 }} đ
+                    </li>
+                {% empty %}
+                    <li>Chưa có sản phẩm.</li>
+                {% endfor %}
+            </ul>
+            <p class="fw-bold mb-0">Tổng: {{ order.total|floatformat:0 }} đ</p>
+        </div>
+    </article>
+{% empty %}
+    <div class="empty-state">
+        <p class="mb-2">Bạn chưa có đơn hàng nào.</p>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'catalog:list' %}">Xem sản phẩm</a>
+    </div>
+{% endfor %}
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4" aria-label="Phân trang đơn hàng">
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+            {% if page_obj.has_previous %}
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Trước</a>
+            {% else %}
+                <span class="page-link">Trước</span>
+            {% endif %}
+        </li>
+        <li class="page-item active" aria-current="page">
+            <span class="page-link">Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        </li>
+        <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+            {% if page_obj.has_next %}
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Sau</a>
+            {% else %}
+                <span class="page-link">Sau</span>
+            {% endif %}
+        </li>
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

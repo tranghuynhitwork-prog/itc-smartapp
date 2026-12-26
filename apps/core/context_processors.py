@@ -1,0 +1,8 @@
+from django.conf import settings
+
+
+def site_info(request):
+    return {
+        "SITE_NAME": settings.SITE_NAME,
+        "SUPPORT_EMAIL": settings.SUPPORT_EMAIL,
+    }

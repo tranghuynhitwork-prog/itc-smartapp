@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block container_class %}container site-container-narrow{% endblock %}
+{% block title %}Thông báo - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section>
+    <h1 class="mb-4">Danh sách thông báo</h1>
+
+    <div class="row g-3">
+        {% for notice in notices %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="notice-card h-100 d-flex flex-column">
+                    {% if notice.cover_image %}
+                        <img class="img-fluid rounded mb-3 notice-cover-img" src="{{ notice.cover_image.url }}" alt="{{ notice.title }}">
+                    {% endif %}
+                    <h3>
+                        <a href="{% url 'notices:detail' notice.pk %}">{{ notice.title }}</a>
+                    </h3>
+                    <p class="notice-meta">Ngày đăng: {{ notice.created_at|date:"d/m/Y" }}</p>
+                    <p class="mb-3">{{ notice.content|truncatewords:20 }}</p>
+                    <a class="btn btn-sm btn-outline-primary mt-auto align-self-start" href="{% url 'notices:detail' notice.pk %}">Đọc tiếp</a>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <p class="mb-2">Chưa có thông báo nào.</p>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:home' %}">Về trang chủ</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

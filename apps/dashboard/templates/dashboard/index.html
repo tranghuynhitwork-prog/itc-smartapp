@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">{% endblock %}
+
+{% block title %}{{ page_title }} - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section>
+    <h1 class="mb-4">Bảng điều khiển</h1>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4"><div class="dashboard-stat">Doanh thu<strong>{{ revenue|floatformat:0 }} đ</strong></div></div>
+        <div class="col-12 col-md-4"><div class="dashboard-stat">Tổng số đơn hàng<strong>{{ order_count }}</strong></div></div>
+        <div class="col-12 col-md-4"><div class="dashboard-stat">Sản phẩm đang bán<strong>{{ product_count }}</strong></div></div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4"><div class="dashboard-stat">Thông báo công khai<strong>{{ notice_count }}</strong></div></div>
+        <div class="col-12 col-md-4"><div class="dashboard-stat">Người dùng<strong>{{ user_count }}</strong></div></div>
+        <div class="col-12 col-md-4"><div class="dashboard-stat">Thông báo hôm nay<strong>{{ today_count }}</strong></div></div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-4">
+            <h2 class="h4 mb-3">Đơn theo trạng thái</h2>
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead><tr><th>Trạng thái</th><th>Số đơn</th></tr></thead>
+                    <tbody>
+                    {% for row in status_rows %}
+                        <tr><td>{{ row.label }}</td><td>{{ row.n }}</td></tr>
+                    {% empty %}
+                        <tr><td colspan="2">
+                            <div class="empty-state py-3">
+                                <p class="mb-2">Chưa có đơn hàng nào.</p>
+                                <a class="btn btn-sm btn-outline-primary" href="{% url 'orders:list' %}">Xem đơn hàng</a>
+                            </div>
+                        </td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-12 col-lg-8">
+            <h2 class="h4 mb-3">5 sản phẩm bán chạy</h2>
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Đã bán</th></tr></thead>
+                    <tbody>
+                    {% for p in top_products %}
+                        <tr>
+                            <td><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></td>
+                            <td>{{ p.price_display }}</td>
+                            <td>{{ p.sold }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="3">
+                            <div class="empty-state py-3">
+                                <p class="mb-2">Chưa có sản phẩm nào.</p>
+                                <a class="btn btn-sm btn-outline-primary" href="{% url 'catalog:list' %}">Xem sản phẩm</a>
+                            </div>
+                        </td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3">5 đơn hàng gần nhất</h2>
+    <div class="table-responsive mb-4">
+        <table class="table table-striped align-middle">
+            <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Trạng thái</th><th>Tổng tiền</th></tr></thead>
+            <tbody>
+            {% for o in recent_orders %}
+                <tr>
+                    <td>Đơn #{{ o.pk }}</td>
+                    <td>{{ o.user.username }}</td>
+                    <td>{{ o.get_status_display }}</td>
+                    <td>{{ o.total_amount|floatformat:0 }} đ</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4">
+                    <div class="empty-state py-3">
+                        <p class="mb-2">Chưa có đơn hàng gần đây.</p>
+                        <a class="btn btn-sm btn-outline-primary" href="{% url 'orders:list' %}">Đi tới đơn hàng</a>
+                    </div>
+                </td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="h4 mb-3">5 thông báo mới nhất</h2>
+    <div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Tiêu đề</th><th>Ngày đăng</th></tr></thead>
+        <tbody>
+        {% for notice in notices %}
+            <tr><td>
+                <a href="{% url 'notices:detail' notice.pk %}">{{ notice.title }}</a>
+            </td><td>{{ notice.created_at|date:"d/m/Y" }}</td></tr>
+        {% empty %}
+            <tr><td colspan="2">
+                <div class="empty-state py-3">
+                    <p class="mb-2">Chưa có thông báo nào.</p>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'notices:list' %}">Xem thông báo</a>
+                </div>
+            </td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+{% endblock %}

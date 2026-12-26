@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block container_class %}container site-container-narrow{% endblock %}
+{% block title %}{{ notice.title }} - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<article class="notice-detail">
+    <h1 class="mb-3">{{ notice.title }}</h1>
+    {% if notice.cover_image %}
+        <img class="img-fluid rounded mb-3 notice-detail-img" src="{{ notice.cover_image.url }}" alt="{{ notice.title }}">
+    {% endif %}
+    <p class="notice-meta">Ngày đăng: {{ notice.created_at|date:"d/m/Y H:i" }}</p>
+    <div class="notice-body mb-4">
+        {{ notice.content|linebreaks }}
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-secondary" href="{% url 'notices:list' %}">Quay lại danh sách</a>
+        <a class="btn btn-primary" href="{% url 'dashboard:home' %}">Trang chủ</a>
+    </div>
+</article>
+{% endblock %}

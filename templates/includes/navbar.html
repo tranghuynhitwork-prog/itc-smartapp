@@ -1,0 +1,78 @@
+{% load static %}
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark container-xl" aria-label="Điều hướng chính">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'dashboard:home' %}">
+            <img src="{% static 'img/logo.png' %}" width="32" height="32" alt="" class="me-2">
+            ITC SmartApp
+        </a>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Mở menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+                <li class="nav-item">
+                    <a href="{% url 'dashboard:home' %}"
+                       class="nav-link {% if request.resolver_match.app_name == 'dashboard' and request.resolver_match.url_name == 'home' %}active{% endif %}">
+                        Trang chủ
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'dashboard:index' %}"
+                       class="nav-link {% if request.resolver_match.app_name == 'dashboard' and request.resolver_match.url_name == 'index' %}active{% endif %}">
+                        Bảng điều khiển
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'catalog:list' %}"
+                       class="nav-link {% if request.resolver_match.app_name == 'catalog' %}active{% endif %}">
+                        Sản phẩm
+                    </a>
+                </li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a href="{% url 'orders:list' %}"
+                           class="nav-link {% if request.resolver_match.app_name == 'orders' %}active{% endif %}">
+                            Đơn hàng
+                        </a>
+                    </li>
+                {% endif %}
+                <li class="nav-item">
+                    <a href="{% url 'notices:list' %}"
+                       class="nav-link {% if request.resolver_match.app_name == 'notices' %}active{% endif %}">
+                        Thông báo
+                    </a>
+                </li>
+                {% if user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'admin:index' %}">Quản trị</a>
+                    </li>
+                {% endif %}
+            </ul>
+            <ul class="navbar-nav ms-lg-auto mb-2 mb-lg-0 gap-1">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <form method="post" action="{% url 'accounts:logout' %}" class="w-100">
+                            {% csrf_token %}
+                            <button class="nav-link border-0 bg-transparent w-100 text-start text-lg-center" type="submit">
+                                Đăng xuất ({{ user.username }})
+                            </button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}"
+                           href="{% url 'accounts:login' %}">
+                            Đăng nhập
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+</header>

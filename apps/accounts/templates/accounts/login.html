@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block container_class %}container site-container-narrow{% endblock %}
+{% block title %}Đăng nhập - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="auth-form">
+    <h1 class="h3 mb-3 text-center">Đăng nhập</h1>
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger" role="alert">
+            {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label fw-medium">{{ field.label }}</label>
+                <input type="{{ field.field.widget.input_type|default:'text' }}"
+                       name="{{ field.html_name }}"
+                       id="{{ field.id_for_label }}"
+                       value="{{ field.value|default:'' }}"
+                       class="form-control {% if field.errors %}is-invalid{% endif %}"
+                       {% if field.field.required %}required{% endif %}>
+                {% for error in field.errors %}
+                    <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary w-100" type="submit">Đăng nhập</button>
+    </form>
+</section>
+{% endblock %}

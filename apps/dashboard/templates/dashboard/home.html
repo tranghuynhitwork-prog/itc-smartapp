@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Trang chủ - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Chào mừng đến với ITC SmartApp</h1>
+    <p>Cổng thông tin khoa Công nghệ Thông tin — cập nhật thông báo, sản phẩm và đơn hàng mới nhất.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{% url 'catalog:list' %}">Xem sản phẩm</a>
+        <a class="btn btn-outline-primary" href="{% url 'notices:list' %}">Xem tất cả thông báo</a>
+    </div>
+</section>
+
+<section>
+    <h2 class="mb-3">Thông báo mới nhất</h2>
+    <div class="notice-list">
+        {% for notice in latest_notices %}
+            <article class="notice-card">
+                <h3>
+                    <a href="{% url 'notices:detail' notice.pk %}">{{ notice.title }}</a>
+                </h3>
+                <p class="notice-meta">Ngày đăng: {{ notice.created_at|date:"d/m/Y" }}</p>
+                <p class="mb-0">{{ notice.content|truncatewords:20 }}</p>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <p class="mb-2">Chưa có thông báo nào.</p>
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'catalog:list' %}">Khám phá sản phẩm</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
