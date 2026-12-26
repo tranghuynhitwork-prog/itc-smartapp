@@ -2,6 +2,8 @@
 
 Cổng thông tin và thương mại nhỏ của khoa Công nghệ Thông tin, xây dựng bằng **Django**, **PostgreSQL** và **Bootstrap 5**.
 
+- **Liên kết mã nguồn (GitHub):** [https://github.com/tranghuynhitwork-prog/itc-smartapp](https://github.com/tranghuynhitwork-prog/itc-smartapp)
+
 ## Cài đặt và chạy dự án (Local)
 
 1. **Tạo và kích hoạt môi trường ảo (PowerShell):**
